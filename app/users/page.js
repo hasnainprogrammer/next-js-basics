@@ -1,9 +1,7 @@
 import AddNewUser from "./components/AddNewUser";
 
 async function UsersPage() {
-  const res = await fetch("https://jsonplaceholder.typicode.com/users", {
-    cache: "no-cache",
-  });
+  const res = await fetch("https://jsonplaceholder.typicode.com/users");
   const users = await res.json();
 
   return (
@@ -14,6 +12,8 @@ async function UsersPage() {
       {users.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
+
+      <p>Time: {new Date().toLocaleTimeString()}</p>
     </div>
   );
 }
